@@ -1,0 +1,111 @@
+@font-face {
+  font-family: Archivo Expanded;
+  src: url("assets/archivo-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("assets/inter-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+.about-page {
+  --about-unit: max(.77px, var(--unit, .77px));
+  max-width: var(--site-width);
+  margin-inline: auto;
+  padding: calc(81 * var(--about-unit)) var(--gutter) calc(85 * var(--about-unit));
+  font-size: max(1rem, calc(20 * var(--about-unit)));
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+.about-page h1, .about-contact h2 {
+  color: var(--pink);
+  font: 700 clamp(2.5rem, 5.84vw, calc(84 * var(--about-unit)))/1.09 var(--display-font);
+}
+
+.about-intro-copy { padding-top: calc(12 * var(--about-unit)); }
+.about-intro-copy h1 { margin-top: calc(16 * var(--about-unit)); }
+.about-italic { font-style: italic; }
+.about-intro .about-italic { margin-top: calc(14 * var(--about-unit)); }
+
+.about-portrait {
+  position: relative;
+  width: min(100%, calc(341 * var(--about-unit)));
+  aspect-ratio: 341 / 407;
+  margin-top: 1.75rem;
+  border-radius: 50% / 41.89%;
+  background: var(--pink);
+}
+
+.about-portrait-crop {
+  position: absolute;
+  inset: 5.4054% 4.9921% 5.4916% 5.577%;
+  overflow: hidden;
+  border-radius: 50% / 42%;
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: 112.12%;
+}
+
+.about-block {
+  max-width: calc(947 * var(--about-unit));
+  margin-top: calc(57 * var(--about-unit));
+}
+
+.about-block h2:not(.section-eyebrow), .about-skills h3 {
+  margin: calc(22 * var(--about-unit)) 0;
+  font: 700 max(1.4rem, calc(36 * var(--about-unit)))/1.11 var(--display-font);
+}
+
+.about-approach h2:not(.section-eyebrow) {
+  font-size: max(1.55rem, calc(43 * var(--about-unit)));
+  font-weight: 700;
+}
+
+.about-prose { display: grid; gap: 1.2em; }
+.about-skills { margin-top: calc(73 * var(--about-unit)); }
+
+.about-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, calc(352 * var(--about-unit))));
+  gap: min(6.25vw, calc(90 * var(--about-unit)));
+}
+
+.about-skills h3 {
+  font-size: max(1.2rem, calc(32 * var(--about-unit)));
+  text-transform: uppercase;
+}
+
+.about-contact {
+  display: grid;
+  gap: calc(16 * var(--about-unit));
+  margin-top: calc(94 * var(--about-unit));
+}
+
+.about-contact .about-italic { font-size: max(.9375rem, calc(16 * var(--about-unit))); }
+.about-contact h2 { font-size: clamp(2rem, 4.44vw, calc(64 * var(--about-unit))); }
+
+@media (min-width: 768px) {
+  .about-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 908fr) minmax(0, 341fr);
+    gap: calc(35 * var(--unit));
+    margin-right: calc(-4 * var(--unit));
+  }
+
+  .about-intro-copy h1 { font-size: calc(78 * var(--unit)); }
+  .about-portrait { width: 100%; margin-top: 0; }
+  .about-approach { margin-top: calc(9 * var(--about-unit)); }
+}
+
+@media (prefers-contrast: more) {
+  .about-page h1, .about-contact h2 { color: var(--burgundy); }
+}

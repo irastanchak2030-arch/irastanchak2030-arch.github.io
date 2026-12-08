@@ -279,3 +279,12 @@
   .case-approach { text-align: start; }
   .case-overview .case-kiss { display: block; position: absolute; width: 17%; bottom: -3%; left: -1%; pointer-events: none; }
 }
+
+/* Overview copy always sits above decorative vector artwork across languages. */
+.case-overview-copy {
+  position: relative;
+  z-index: 2;
+}
+.case-overview .case-kiss {
+  z-index: 1;
+}

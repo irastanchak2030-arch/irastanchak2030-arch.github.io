@@ -731,3 +731,11 @@ html[lang="de"] .hero h1 { font-size: min(7.7vw, calc(108 * var(--hero-unit, 1px
     transform: translate(-50%, -50%);
   }
 }
+
+/* Match the German hero headline's right edge to the project-card grid. */
+@media (min-width: 768px) {
+  html[lang="de"] .hero h1 {
+    font-size: min(calc(122 * var(--hero-unit)), 8.7vw);
+    letter-spacing: -0.035em;
+  }
+}

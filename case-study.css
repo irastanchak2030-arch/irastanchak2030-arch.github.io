@@ -288,3 +288,8 @@
 .case-overview .case-kiss {
   z-index: 1;
 }
+
+/* Hide oversized decorative kiss artwork on small screens; preserve desktop design. */
+@media (max-width: 767px) {
+  .case-overview .case-kiss { display: none; }
+}

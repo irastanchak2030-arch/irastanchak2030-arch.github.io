@@ -675,3 +675,34 @@ html[lang="de"] .hero h1 { font-size: min(7.7vw, calc(108 * var(--hero-unit, 1px
     white-space: nowrap;
   }
 }
+
+/* Consistent desktop grid and image-overlay pins. */
+@media (min-width: 768px) {
+  /* The hero scales to viewport height; compensate its centered inset so
+     its copy shares the exact left guide with the width-based work grid. */
+  .hero-copy {
+    transform: translateX(calc(-640 * (var(--unit) - var(--hero-unit))));
+  }
+  /* German heading: fit within the available 1280 grid units. */
+  html[lang="de"] .work h2 {
+    font-size: min(calc(88 * var(--unit)), 6.15vw);
+    line-height: 1.09;
+    white-space: nowrap;
+  }
+  .project::before {
+    z-index: 3;
+    top: calc(22 * var(--unit) + 17 * var(--unit));
+    transform: translate(-50%, -50%);
+  }
+  .project--featured::before {
+    top: calc(48 * var(--unit) + 22 * var(--unit));
+  }
+}
+@media (max-width: 767px) {
+  .work-gallery .project::before {
+    z-index: 3;
+    top: 1.3rem;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}

@@ -706,3 +706,28 @@ html[lang="de"] .hero h1 { font-size: min(7.7vw, calc(108 * var(--hero-unit, 1px
     transform: translate(-50%, -50%);
   }
 }
+
+/* Align project pins with the top edge of each card, as marked in review. */
+@media (min-width: 768px) {
+  .work-gallery .project::before,
+  .work-gallery .project--featured::before {
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+  }
+  /* Use the full section grid for the German section title. */
+  html[lang="de"] .work h2 {
+    font-size: calc(101 * var(--unit));
+    max-width: 100%;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 767px) {
+  .work-gallery .project::before,
+  .work-gallery .project--featured::before {
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
